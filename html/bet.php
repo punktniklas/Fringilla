@@ -9,7 +9,7 @@
     <form action="postbet.php" method="POST">
     <input type="hidden" name="day" value="<?php echo $day;?>"/>
     <table class="bettable">
-      <tr><th colspan=2>Hemma</th><th></th><th colspan=2>Borta</th><th>Tid kvar</th></tr>
+      <tr><th colspan=2>Hemma</th><th></th><th colspan=2>Borta</th><th class="timeleft">Tid kvar</th></tr>
 <?php
 
   $stmt = $conn->prepare(
