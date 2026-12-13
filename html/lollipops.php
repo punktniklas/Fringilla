@@ -6,7 +6,7 @@
 
     <h1>&#x1f36d Klubbligan <?php echo formatSeason($season); ?></h1>
     
-    <table>
+    <table class="striped">
 <?php
 
   $stmt = $conn->prepare(

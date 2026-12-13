@@ -6,7 +6,7 @@
 
 <h1>Flest tippade matcher <?php echo formatSeason($season); ?></h1>
     
-<table class="infotable">
+<table class="infotable striped">
 <?php
 
   $stmt = $conn->prepare(
@@ -21,10 +21,11 @@
   $stmt->execute();
   $result = $stmt->get_result();
 
-  echo "<tr><th>Namn</th><th>Antal tips&nbsp;</th><th>Andel</th></tr>\n";
+  echo "<thead><tr><th>Namn</th><th>Antal tips&nbsp;</th><th>Andel</th></tr></thead>\n<tbody>\n";
   while($row = $result->fetch_assoc()) {
     echo "<tr><td class='infotablecellwithpad'>" . $row["Name"] . "</td><td>" . $row["NumBets"] . "</td><td>" . ((int)($row["NumBets"] * 100 / $row["NumGames"])) . "%</td></tr>\n";
   }
+  echo "</tbody>\n";
 ?>
 </table>
 

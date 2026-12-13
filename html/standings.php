@@ -6,7 +6,7 @@
 
 <h1>Totalen <?php echo formatSeason($season); ?></h1>
     
-<table class="infotable">
+<table class="infotable striped">
 <?php
 
   $stmt = $conn->prepare(
@@ -21,16 +21,17 @@
   $stmt->execute();
   $result = $stmt->get_result();
 
-  echo "<tr><th>Namn</th><th>Antal rätt&nbsp;</th><th>Tippade matcher&nbsp;</th><th>Andel rätt</th></tr>\n";
+  echo "<thead><tr><th>Namn</th><th>Antal rätt&nbsp;</th><th>Tippade matcher&nbsp;</th><th>Andel rätt</th></tr></thead>\n<tbody>\n";
   while($row = $result->fetch_assoc()) {
     echo "<tr><td class='infotablecellwithpad'>" . $row["Name"] . "</td><td>" . $row["Points"] . "</td><td>" . $row["Bets"] . "</td><td>" . ((int)($row["BetRatio"] * 100)) . "%</td></tr>\n";
   }
+  echo "</tbody>\n";
 ?>
 </table>
 
 <h2>Sammanlagt</h2>
     
-<table class="infotable">
+<table class="infotable striped">
 <?php
 
   $stmt = $conn->prepare(
@@ -42,10 +43,11 @@
   $stmt->execute();
   $result = $stmt->get_result();
 
-  echo "<tr><th>Antal rätt&nbsp;</th><th>Tippade matcher&nbsp;</th><th>Andel rätt</th></tr>\n";
+  echo "<thead><tr><th>Antal rätt&nbsp;</th><th>Tippade matcher&nbsp;</th><th>Andel rätt</th></tr></thead>\n<tbody>\n";
   while($row = $result->fetch_assoc()) {
     echo "<tr><td>" . $row["Points"] . "</td><td>" . $row["Bets"] . "</td><td>" . ((int)($row["BetRatio"] * 100)) . "%</td></tr>\n";
   }
+  echo "</tbody>\n";
 ?>
 </table>
 

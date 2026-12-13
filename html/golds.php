@@ -7,7 +7,7 @@
 
     <h1>&#x1f947 Guldligan <?php echo formatSeason($season); ?></h1>
     
-    <table>
+    <table class="striped">
 <?php
 
   $stmt = $conn->prepare(

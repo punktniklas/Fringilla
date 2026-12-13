@@ -9,7 +9,7 @@
     Hur ofta tips för varje lag är rätt.
 
     <h2>Allas tips</h2>
-    <table>
+    <table class="striped">
 <?php
 
   $stmt = $conn->prepare(
@@ -49,7 +49,7 @@
 if(empty($user)) {
   echo "Logga in för att se dina personliga tips.\n";
 } else {
-  echo "<table>\n";
+  echo "<table class=\"striped\">\n";
   $stmt = $conn->prepare(
     "SELECT TeamId, t.Code, SUM(Correct) Corrects, COUNT(*) Total, SUM(Correct) / COUNT(*) Perc " .
     "FROM " .

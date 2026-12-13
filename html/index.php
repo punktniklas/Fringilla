@@ -58,7 +58,7 @@ if(!empty($user)) {
 
 <h2>Topp 10</h2>
     
-<table>
+<table class="striped">
 <?php
 
   $stmt = $conn->prepare(
