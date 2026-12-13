@@ -2,23 +2,7 @@
 <?php require 'utils.php';?>
 <?php $season = $_GET["season"]; ?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>Totalen</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'Totalen'; require 'header.php'; ?>
 
 <h1>Totalen <?php echo formatSeason($season); ?></h1>
     
@@ -65,8 +49,4 @@
 ?>
 </table>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

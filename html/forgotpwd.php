@@ -4,23 +4,7 @@ $errorType = array_key_exists("errorType", $_GET) ? $_GET["errorType"] : "";
 
 ?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>Glömt lösenord</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'Glömt lösenord'; require 'header.php'; ?>
 
     <h1>Glömt lösenord</h1>
 
@@ -52,8 +36,4 @@ if(!empty($errorType)) {
     <input type='submit' value='Skicka'>
     </form>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

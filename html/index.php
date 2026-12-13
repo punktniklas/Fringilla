@@ -1,22 +1,6 @@
 <?php require 'db.php';?>
 <?php require 'utils.php';?>
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>NHL-bloggens tips</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'NHL-bloggens tips'; require 'header.php'; ?>
 
     <h2>Tipsresultat</h2>
 
@@ -112,8 +96,4 @@ if(!empty($user)) {
       <input type="submit" value="Byt">
     </form>
 
-    </td>
-  </tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

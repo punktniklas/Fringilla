@@ -7,15 +7,7 @@
   $day = $_GET["day"];
 ?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>NHL-bloggens tips</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-
+<?php $pageTitle = 'NHL-bloggens tips'; require 'header.php'; ?>
 <script>
   function copyToClipboard(elm_id) {
     var copyText = document.getElementById("bettxt");
@@ -23,16 +15,6 @@
     navigator.clipboard.writeText(text);
   }
 </script>
-
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
 
 <table border=1>
 <tr><td id="bettxt">
@@ -64,8 +46,4 @@ till klippbordet för enkel inklistring i bloggspåret.
 <p/>
 <a href="bet.php?day=<?php echo $day; ?>">Ändra tipset</a>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

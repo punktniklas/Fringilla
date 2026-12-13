@@ -3,8 +3,8 @@ if(empty($user)) {
 ?>
   <form action="login.php" method="POST">
   <table>
-    <tr><td class="menutext">Login:</td><td><input type="text" name="userid"></td></tr>
-    <tr><td class="menutext">Lösen:</td><td><input type="password" name="password"></td></tr>
+    <tr><td>Login:</td><td><input type="text" name="userid"></td></tr>
+    <tr><td>Lösen:</td><td><input type="password" name="password"></td></tr>
     <tr><td colspan=2><input type="submit" value="Logga in"></td></tr>
   </table>
   </form>

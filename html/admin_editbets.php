@@ -1,23 +1,7 @@
 <?php require 'db.php';?>
 <?php require 'assertadmin.php';?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>Ändra användares tips</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'Ändra användares tips'; require 'header.php'; ?>
 
     <h1>Ändra användares tips</h1>
 
@@ -47,8 +31,4 @@
       <input type="submit" value="Välj">
     </form>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

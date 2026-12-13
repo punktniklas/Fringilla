@@ -46,23 +46,7 @@ function sanitizeInput($data) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>Ändra lösenord</title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'Ändra lösenord'; require 'header.php'; ?>
 
     <h1>Ändra lösenord för <?php echo $user; ?></h1>
     
@@ -74,8 +58,4 @@ function sanitizeInput($data) {
     <input type='submit' value='Ändra'/>
     </form>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>

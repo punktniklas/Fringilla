@@ -5,23 +5,7 @@
   $editday = $_GET["editday"];
 ?>
 
-<!DOCTYPE html>
-<html lang="sv">
-  <head>
-    <meta charset="utf-8">
-    <title>Ändra tips <?php echo $editday; ?> för <?php echo $edituser; ?></title>
-   <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
-</head>
-<body>
-<table cellpadding="0" cellspacing="0">
-  <tr><td colspan="2" id="top">
-    <?php require 'top.php';?>
-  </td></tr>
-  <tr>
-    <td valign="top" id="menu" class="menutext">
-      <?php require 'menu.php';?>
-    </td>
-    <td valign="top" id="main">
+<?php $pageTitle = 'Ändra tips ' . $editday . ' för ' . $edituser; require 'header.php'; ?>
 
     <h1>Ändra tips <?php echo $editday; ?> för <?php echo $edituser; ?></h1>
     
@@ -54,7 +38,7 @@
     echo "<td><input type='radio' name='winner-$gameid' value='2'" . ($winner == 2 ? " checked=true" : "") . "/></td>\n";
     echo "<td>" . $row["Away"] . "</td>\n";
     echo "<td>|</td>\n";    
-    echo "<td style='text-align: center; vertical-align: middle;'><input type='radio' name='winner-$gameid' value='0'/></td>\n";
+    echo "<td class='cell-center'><input type='radio' name='winner-$gameid' value='0'/></td>\n";
     echo "</tr>\n";
   }
 ?>
@@ -84,8 +68,4 @@
       <input type='submit' value='Importera'>
     </form>
 
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php require 'footer.php'; ?>
