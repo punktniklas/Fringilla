@@ -57,7 +57,7 @@
 </table>
 
     <h2>Tippning</h2>
-    <table>
+    <table class="striped">
 <?php
 
   $stmt = $conn->prepare(
@@ -70,13 +70,9 @@
   $result = $stmt->get_result();
 
   while($row = $result->fetch_assoc()) {
-    echo "<tr><td>" . $row["Name"] . "</td><td>" . $row["Points"] . "</td>";
-    if($row["Gold"]) {
-      echo "<td>&#x1f947</td>";
-    }
-    if($row["Lollipop"]) {
-      echo "<td>&#x1f36d</td>";
-    }
+    echo "<tr><td>" . $row["Name"] . "</td><td>" . $row["Points"]
+      . ($row["Gold"] ? " &#x1f947" : "")
+      . ($row["Lollipop"] ? " &#x1f36d" : "") . "</td>";
     echo "</tr>\n";
   }
 ?>

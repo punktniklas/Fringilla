@@ -244,3 +244,8 @@ a:visited { color: #000000 }
 	}
 	.formtable input[type="submit"] { width: 100%; }
 }
+
+/* Zebra-striped tables with spaced columns */
+.striped { border-collapse: collapse; }
+.striped td { padding: 0.2em 0.75em; }
+.striped tr:nth-child(even) { background-color: #f0f0f0; }
