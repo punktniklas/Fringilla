@@ -1,8 +1,10 @@
 <?php require 'db.php';?>
 <?php require 'utils.php';?>
 
-<html xmlns="http://www.w3.org/1999/xhtm">
+<!DOCTYPE html>
+<html lang="sv">
   <head>
+    <meta charset="utf-8">
     <title>Alla dagar med resultat</title>
    <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
 </head>

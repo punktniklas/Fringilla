@@ -1,4 +1,4 @@
-body { font:80% verdana, sans-serif;
+body { font:100% verdana, sans-serif;
 	margin: 0px;
 	background-color: #ffffff }
 
@@ -21,19 +21,10 @@ body { font:80% verdana, sans-serif;
 	padding-top: 10px;
 }
 
-#foot { background-color: #4B7195;
-	color: #ffffff;
-	width: 100%;
-	margin: 0px;
-	text-align: center;
-	clear: both }
-
 a { text-decoration: underline; color: #000000 }
-a:hover { text-decoration: underline; }
 a:visited { color: #000000 }
 
-#menu a:link { text-decoration: none; color: #ffffff }
-#menu a:visited { color: #ffffff }
+#menu a { text-decoration: none; color: #ffffff }
 #menu a:hover { text-decoration: underline; }
 
 .infotable th {
@@ -44,13 +35,6 @@ a:visited { color: #000000 }
         padding-right: 30px;
 }
 
-.errorbox { border: 2px solid red;
-	margin: 5px;
-	padding: 5px;
-	color: red;
-	font-weight: bold
-}
-
-.errortext { color: red;
+.errortext { color: #c00000;
 	font-weight: bold
 }

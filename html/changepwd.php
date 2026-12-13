@@ -46,8 +46,10 @@ function sanitizeInput($data) {
 }
 ?>
 
-<html xmlns="http://www.w3.org/1999/xhtm">
+<!DOCTYPE html>
+<html lang="sv">
   <head>
+    <meta charset="utf-8">
     <title>Ändra lösenord</title>
    <link rel="stylesheet" type="text/css" media="screen" href="fringilla.css" />
 </head>
