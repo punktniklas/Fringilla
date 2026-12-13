@@ -8,8 +8,8 @@
     <h2>Matcher</h2>
     <form action="postbet.php" method="POST">
     <input type="hidden" name="day" value="<?php echo $day;?>"/>
-    <table>
-      <tr><th colspan=2>Hemma</th><th></th><th colspan=2>Borta</th><th></th><th>Tid kvar att tippa</th></tr>
+    <table class="bettable">
+      <tr><th colspan=2>Hemma</th><th></th><th colspan=2>Borta</th><th>Tid kvar</th></tr>
 <?php
 
   $stmt = $conn->prepare(
@@ -32,14 +32,14 @@
     if(!$toolate) {
         $showButton = TRUE;
     }
-    echo "<tr>\n";
-    echo "<td>" . $row["Home"] . "</td>\n";
-    echo "<td><input type='radio' name='winner-$gameid' value='1'" . ($winner == 1 ? " checked=true" : "") . ($toolate ? " disabled=true" : "") . "/></td>\n";
-    echo "<td>-</td>\n";    
-    echo "<td><input type='radio' name='winner-$gameid' value='2'" . ($winner == 2 ? " checked=true" : "") . ($toolate ? " disabled=true" : "") . "/></td>\n";
-    echo "<td>" . $row["Away"] . "</td>\n";
-    echo "<td>:</td>\n";    
-    echo "<td>&nbsp;" . ($toolate ? "För sent" : formatTimeLeft($row["SecondsLeft"])) . "</td>\n";
+    $disabled = $toolate ? " disabled" : "";
+    echo "<tr" . ($toolate ? " class='toolate'" : "") . ">\n";
+    echo "<td><label for='h-$gameid'>" . $row["Home"] . "</label></td>\n";
+    echo "<td><input type='radio' id='h-$gameid' name='winner-$gameid' value='1'" . ($winner == 1 ? " checked" : "") . "$disabled/></td>\n";
+    echo "<td>-</td>\n";
+    echo "<td><input type='radio' id='a-$gameid' name='winner-$gameid' value='2'" . ($winner == 2 ? " checked" : "") . "$disabled/></td>\n";
+    echo "<td><label for='a-$gameid'>" . $row["Away"] . "</label></td>\n";
+    echo "<td class='timeleft'>" . ($toolate ? "För sent" : formatTimeLeft($row["SecondsLeft"])) . "</td>\n";
     echo "</tr>\n";
   }
 
@@ -66,7 +66,7 @@ function formatTimeLeft($seconds) {
 
 <?php
   if($showButton && !empty($user)) {
-    echo "<input type='submit' value='Tippa'>\n";
+    echo "<input type='submit' value='Tippa' class='primary'>\n";
   }
 ?>
 

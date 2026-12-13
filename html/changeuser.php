@@ -58,10 +58,10 @@ function sanitizeInput($data) {
 
     <h1>Ändra uppgifter för <?php echo $user; ?></h1>
 
-    <form action="changeuser.php" method="POST">
+    <form class="formtable" action="changeuser.php" method="POST">
     <table>
-    <tr><td>Visningsnamn</td><td><input type="text" name="dispname" maxlength=50 value="<?php echo $dispname;?>"/></td><td class="errortext"><?php echo $dispnameErr;?></td></tr>
-    <tr><td>E-post</td><td><input type="text" name="email" maxlength=50 value="<?php echo $email;?>"/></td><td class="errortext"><?php echo $emailErr;?></td></tr>
+    <tr><td>Visningsnamn</td><td><input type="text" name="dispname" maxlength=50 autocomplete="nickname" value="<?php echo $dispname;?>"/></td><td class="errortext"><?php echo $dispnameErr;?></td></tr>
+    <tr><td>E-post</td><td><input type="email" name="email" maxlength=50 autocomplete="email" value="<?php echo $email;?>"/></td><td class="errortext"><?php echo $emailErr;?></td></tr>
     </table>
     <input type='submit' value='Ändra'/>
     </form>

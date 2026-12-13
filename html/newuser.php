@@ -85,13 +85,13 @@ function isUserIdTaken($id, $conn) {
 
     <h1>Registrera ny användare</h1>
     
-    <form action="newuser.php" method="POST">
+    <form class="formtable" action="newuser.php" method="POST">
     <table>
-    <tr><td>Användarnamn</td><td><input type="text" name="userid" maxlength=20 value="<?php echo $userid;?>"/></td><td class="errortext"><?php echo $useridErr;?></td></tr>
-    <tr><td>Visningsnamn</td><td><input type="text" name="dispname" maxlength=50 value="<?php echo $dispname;?>"/></td><td class="errortext"><?php echo $dispnameErr;?></td></tr>
-    <tr><td>E-post</td><td><input type="text" name="email" maxlength=50 value="<?php echo $email;?>"/></td><td class="errortext"><?php echo $emailErr;?></td></tr>
-    <tr><td>Lösen</td><td><input type="password" name="password1" maxlength=30 value="<?php echo $password1;?>"/></td><td class="errortext"><?php echo $password1Err;?></td></tr>
-    <tr><td>Bekräfta lösen</td><td><input type="password" name="password2" maxlength=30 value="<?php echo $password2;?>"/></td><td class="errortext"><?php echo $password2Err;?></td></tr>
+    <tr><td>Användarnamn</td><td><input type="text" name="userid" maxlength=20 autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="<?php echo $userid;?>"/></td><td class="errortext"><?php echo $useridErr;?></td></tr>
+    <tr><td>Visningsnamn</td><td><input type="text" name="dispname" maxlength=50 autocomplete="nickname" value="<?php echo $dispname;?>"/></td><td class="errortext"><?php echo $dispnameErr;?></td></tr>
+    <tr><td>E-post</td><td><input type="email" name="email" maxlength=50 autocomplete="email" value="<?php echo $email;?>"/></td><td class="errortext"><?php echo $emailErr;?></td></tr>
+    <tr><td>Lösen</td><td><input type="password" name="password1" maxlength=30 autocomplete="new-password" value="<?php echo $password1;?>"/></td><td class="errortext"><?php echo $password1Err;?></td></tr>
+    <tr><td>Bekräfta lösen</td><td><input type="password" name="password2" maxlength=30 autocomplete="new-password" value="<?php echo $password2;?>"/></td><td class="errortext"><?php echo $password2Err;?></td></tr>
     </table>
     <input type='submit' value='Registrera'/>
     </form>

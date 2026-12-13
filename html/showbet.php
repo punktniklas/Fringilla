@@ -12,11 +12,15 @@
   function copyToClipboard(elm_id) {
     var copyText = document.getElementById("bettxt");
     var text = copyText.innerText;
-    navigator.clipboard.writeText(text);
+    var btn = document.getElementById("copybtn");
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = "Kopierat!";
+      setTimeout(function() { btn.textContent = "Kopiera"; }, 2000);
+    });
   }
 </script>
 
-<table border=1>
+<table class="betstring">
 <tr><td id="bettxt">
 
 <?php
@@ -40,8 +44,8 @@
 ?>
 </td></tr>
 </table>
-<button onclick="copyToClipboard('bettxt')">Kopiera</button><p/>
-Klicka på Kopiera-knappen för att kopiera din tipsrad<br/>
+<button type="button" id="copybtn" class="primary" onclick="copyToClipboard('bettxt')">Kopiera</button><p/>
+Klicka på Kopiera-knappen för att kopiera din tipsrad
 till klippbordet för enkel inklistring i bloggspåret.
 <p/>
 <a href="bet.php?day=<?php echo $day; ?>">Ändra tipset</a>

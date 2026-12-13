@@ -73,10 +73,10 @@ if(!doesResetCodeExist($code, $conn)) {
 ?>
     <h1>Nytt lösenord</h1>
     
-    <form action="resetpwd.php" method="POST">
+    <form class="formtable" action="resetpwd.php" method="POST">
     <table>
-    <tr><td>Lösen</td><td><input type="password" name="password1" maxlength=30 value="<?php echo $password1;?>"/></td><td class="errortext"><?php echo $password1Err;?></td></tr>
-    <tr><td>Bekräfta lösen</td><td><input type="password" name="password2" maxlength=30 value="<?php echo $password2;?>"/></td><td class="errortext"><?php echo $password2Err;?></td></tr>
+    <tr><td>Lösen</td><td><input type="password" name="password1" maxlength=30 autocomplete="new-password" value="<?php echo $password1;?>"/></td><td class="errortext"><?php echo $password1Err;?></td></tr>
+    <tr><td>Bekräfta lösen</td><td><input type="password" name="password2" maxlength=30 autocomplete="new-password" value="<?php echo $password2;?>"/></td><td class="errortext"><?php echo $password2Err;?></td></tr>
     </table>
     <input type='hidden' name='code' value='<?php echo $code;?>' />
     <input type='submit' value='Ändra'/>

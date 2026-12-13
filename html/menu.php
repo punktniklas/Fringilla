@@ -1,31 +1,37 @@
 <?php
 if(empty($user)) {
 ?>
-  <form action="login.php" method="POST">
-  <table>
-    <tr><td>Login:</td><td><input type="text" name="userid"></td></tr>
-    <tr><td>Lösen:</td><td><input type="password" name="password"></td></tr>
-    <tr><td colspan=2><input type="submit" value="Logga in"></td></tr>
-  </table>
+  <form action="login.php" method="POST" class="login">
+    <label for="login-userid">Login</label>
+    <input type="text" id="login-userid" name="userid" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label for="login-password">Lösen</label>
+    <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+    <input type="submit" value="Logga in">
   </form>
-  
+
 <?php
   if(array_key_exists("badlogin", $_SESSION)) {
-    echo "<span class='errortext'>Inloggningen misslyckades.</span><br/>";
+    echo "<p class='errortext' role='alert'>Inloggningen misslyckades.</p>\n";
     unset($_SESSION["badlogin"]);
   }
-  echo "<a href='newuser.php'>Registrera ny användare</a><br/>\n";
-  echo "<a href='forgotpwd.php'>Glömt lösen</a>\n";
-} else {
-  echo "Inloggad:<br/>" . $_SESSION["fullname"] . "<br/>";
 ?>
-
-Ändra:<br/>
-- <a href='changeuser.php'>Uppgifter</a><br/>
-- <a href='changepwd.php'>Lösen</a><br/>
+  <ul>
+    <li><a href='newuser.php'>Registrera ny användare</a></li>
+    <li><a href='forgotpwd.php'>Glömt lösen</a></li>
+  </ul>
+<?php
+} else {
+  echo "<p>Inloggad:<br/>" . $_SESSION["fullname"] . "</p>";
+?>
 <form action="logout.php" method="POST">
   <input type="submit" value="Logga ut">
 </form>
+
+<h3>Ändra</h3>
+<ul>
+  <li><a href='changeuser.php'>Uppgifter</a></li>
+  <li><a href='changepwd.php'>Lösen</a></li>
+</ul>
 <?php
 }
 ?>
@@ -33,23 +39,29 @@ if(empty($user)) {
 <hr/>
 
 <h3>Statistik</h3>
-<a href="standings.php?season=<?php echo $selectedSeason; ?>">Totalen</a><br/>
-<a href="golds.php?season=<?php echo $selectedSeason; ?>">Guldligan</a><br/>
-<a href="lollipops.php?season=<?php echo $selectedSeason; ?>">Klubbligan</a><br/>
-<a href="perteam.php?season=<?php echo $selectedSeason; ?>">Tips per lag</a><br/>
-<a href="mostbets.php?season=<?php echo $selectedSeason; ?>">Flest tips</a><br/>
+<ul>
+  <li><a href="standings.php?season=<?php echo $selectedSeason; ?>">Totalen</a></li>
+  <li><a href="golds.php?season=<?php echo $selectedSeason; ?>">Guldligan</a></li>
+  <li><a href="lollipops.php?season=<?php echo $selectedSeason; ?>">Klubbligan</a></li>
+  <li><a href="perteam.php?season=<?php echo $selectedSeason; ?>">Tips per lag</a></li>
+  <li><a href="mostbets.php?season=<?php echo $selectedSeason; ?>">Flest tips</a></li>
+</ul>
 
 <?php
   if(array_key_exists("isadmin", $_SESSION)) {
 ?>
 <hr/>
 <h3>Admin</h3>
-<a href="admin_editbets.php">Ändra användares tips</a><br/>
-<a href="admin_editscores.php">Ändra matchresultat</a><br/>
-<a href="admin_viewbets.php">Lagda tips</a><br/>
+<ul>
+  <li><a href="admin_editbets.php">Ändra användares tips</a></li>
+  <li><a href="admin_editscores.php">Ändra matchresultat</a></li>
+  <li><a href="admin_viewbets.php">Lagda tips</a></li>
+</ul>
 <?php
   }
 ?>
 
 <hr/>
-<a href="index.php">Startsida</a><br/>
+<ul>
+  <li><a href="index.php">Startsida</a></li>
+</ul>

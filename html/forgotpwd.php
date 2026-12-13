@@ -28,10 +28,10 @@ if(!empty($errorType)) {
 }
 ?>
 
-    <form action="postforgotpwd.php" method="POST">
+    <form class="formtable" action="postforgotpwd.php" method="POST">
     <table>
-    <tr><td>Användarnamn</td><td><input type="text" name="userid" maxlength=20/></tr>
-    <tr><td>E-post</td><td><input type="text" name="email" maxlength=50"/></td></tr>
+    <tr><td>Användarnamn</td><td><input type="text" name="userid" maxlength=20 autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"/></td></tr>
+    <tr><td>E-post</td><td><input type="email" name="email" maxlength=50 autocomplete="email"/></td></tr>
     </table>
     <input type='submit' value='Skicka'>
     </form>
