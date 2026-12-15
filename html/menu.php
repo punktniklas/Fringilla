@@ -1,3 +1,4 @@
+<section class="account" aria-label="Användarkonto">
 <?php
 if(empty($user)) {
 ?>
@@ -35,8 +36,7 @@ if(empty($user)) {
 <?php
 }
 ?>
-
-<hr/>
+</section>
 
 <h3>Statistik</h3>
 <ul>

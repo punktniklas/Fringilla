@@ -107,7 +107,6 @@ input[type="submit"]:hover, button:hover { background-color: #dde6ef; }
 }
 #menu .login input[type="submit"] { justify-self: start; margin-top: 0.25em; }
 
-#menu .errortext { color: #ffd6d6; }
 
 #main { grid-area: main;
 	min-width: 0; /* let wide tables scroll instead of stretching the grid */
@@ -120,6 +119,23 @@ a:visited { color: #000000 }
 
 #menu a { text-decoration: none; color: #ffffff }
 #menu a:hover { text-decoration: underline; }
+
+/* Login/logout and user details: a light panel set off from the other links. */
+#menu .account {
+	background-color: #f0f4f8;
+	color: #000000;
+	border-radius: 6px;
+	padding: 0.75em;
+	margin-bottom: 1em;
+}
+#menu .account > :first-child { margin-top: 0; }
+#menu .account > :last-child { margin-bottom: 0; }
+#menu .account a { color: var(--brand-dark); }
+#menu .account input[type="submit"] {
+	background-color: var(--brand);
+	color: #ffffff;
+}
+#menu .account input[type="submit"]:hover { background-color: var(--brand-dark); }
 
 .infotable th {
 	text-align: left;
