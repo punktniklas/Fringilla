@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4B7195">
   <title><?php echo htmlspecialchars($pageTitle ?? ''); ?></title>
-  <link rel="stylesheet" href="fringilla.css">
+  <link rel="stylesheet" href="fringilla.css?v=<?php echo filemtime(__DIR__ . '/fringilla.css'); ?>">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
