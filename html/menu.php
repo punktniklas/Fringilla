@@ -63,5 +63,9 @@ if(empty($user)) {
 
 <hr/>
 <ul>
+  <li><a href="lastresults.php">Senaste resultat</a></li>
+<?php if(!empty($user)) { ?>
+  <li><a href="bettoday.php">Tippa dagens</a></li>
+<?php } ?>
   <li><a href="index.php">Startsida</a></li>
 </ul>
