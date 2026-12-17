@@ -2,6 +2,11 @@
   require 'db.php';
   require 'utils.php';
 
+  if(empty($user)) {
+    header("Location: index.php");
+    exit;
+  }
+
   // Game days follow North American dates, same as on the start page.
   date_default_timezone_set("America/Los_Angeles");
   $today = date("Y-m-d");
